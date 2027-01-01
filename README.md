@@ -70,10 +70,10 @@ def handler(event, context):
 ```python
 from cu_commons.apis.github import GitHubRepo
 
-repo = GitHubRepo(token, "cupawan/PFOS", branch="dev")   # fine-grained token: this repo, Contents read+write
-repo.update_json("config/lending.json",
-                 lambda d: d["entries"].append({"date": "2026-11-13", "person": "Raman", "type": "lent", "amount": 92}),
-                 "exec: Raman 92 (via bot)")              # retries if you pushed in between
+repo = GitHubRepo(token, "owner/repo", branch="dev")     # fine-grained token: this repo, Contents read+write
+repo.update_json("data/tasks.json",
+                 lambda d: d["tasks"].append({"title": "Water the plants", "done": False}),
+                 "Add task (via bot)")                    # retries if you pushed in between
 ```
 
 ## Development
